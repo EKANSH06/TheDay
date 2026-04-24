@@ -87,22 +87,20 @@ filter: drop-shadow(0 0 18px var(–gold));
 font-family: ‘IM Fell English SC’, serif;
 font-size: 0.78rem;
 letter-spacing: 0.18em;
-color: var(–gold-dim);
+color: #b8962e;
 margin-top: 10px;
-animation: fadein 2s 1s ease both;
 }
 
 /* ── COUNTDOWN ── */
 .countdown-section {
 text-align: center;
 margin: 10px 0 40px;
-animation: fadein 1s 1s ease both;
 }
 .countdown-label {
 font-family: ‘IM Fell English SC’, serif;
-font-size: 0.75rem;
+font-size: 0.82rem;
 letter-spacing: 0.22em;
-color: var(–gold-dim);
+color: #b8962e;
 margin-bottom: 24px;
 }
 .countdown-grid {
@@ -121,13 +119,13 @@ gap: 8px;
 .cd-box {
 width: 72px;
 height: 72px;
-border: 1px solid var(–gold-dim);
+border: 1.5px solid #c9a84c;
 border-radius: 4px;
 display: flex;
 align-items: center;
 justify-content: center;
-background: rgba(201,168,76,0.06);
-box-shadow: 0 0 18px rgba(201,168,76,0.08), inset 0 0 20px rgba(0,0,0,0.3);
+background: rgba(201,168,76,0.12);
+box-shadow: 0 0 22px rgba(201,168,76,0.2), inset 0 0 12px rgba(201,168,76,0.06);
 position: relative;
 overflow: hidden;
 }
@@ -136,14 +134,14 @@ content: ‘’;
 position: absolute;
 top: 50%; left: 0; right: 0;
 height: 1px;
-background: rgba(201,168,76,0.15);
+background: rgba(201,168,76,0.2);
 }
 .cd-num {
 font-family: ‘Cinzel Decorative’, serif;
 font-size: 1.7rem;
-color: var(–gold-light);
+color: #f0d080;
 line-height: 1;
-text-shadow: 0 0 16px rgba(201,168,76,0.5);
+text-shadow: 0 0 20px rgba(240,208,128,0.8), 0 0 6px rgba(240,208,128,0.4);
 transition: transform 0.25s ease, opacity 0.25s ease;
 }
 .cd-num.flip {
@@ -152,9 +150,9 @@ opacity: 0;
 }
 .cd-unit {
 font-family: ‘IM Fell English SC’, serif;
-font-size: 0.58rem;
+font-size: 0.62rem;
 letter-spacing: 0.2em;
-color: var(–gold-dim);
+color: #b8962e;
 }
 /* Locked envelope state */
 .envelope-locked .envelope {
@@ -173,9 +171,8 @@ gap: 8px;
 margin-top: 14px;
 font-size: 0.78rem;
 font-style: italic;
-color: var(–gold-dim);
+color: #b8962e;
 letter-spacing: 0.06em;
-opacity: 0.7;
 }
 .lock-badge svg { flex-shrink: 0; }
 /* Unlocked pulse */
@@ -191,10 +188,9 @@ animation: unlock-glow 1.2s ease both;
 .its-time-msg {
 font-family: ‘Cinzel Decorative’, serif;
 font-size: clamp(0.9rem, 3vw, 1.15rem);
-color: var(–gold-light);
-text-shadow: 0 0 20px rgba(201,168,76,0.6);
+color: #f0d080;
+text-shadow: 0 0 24px rgba(240,208,128,0.7);
 margin-bottom: 6px;
-animation: fadein 1s ease both;
 }
 
 /* ── ENVELOPE ── */
@@ -904,7 +900,7 @@ document.addEventListener('click', function(e){
   const badge = document.createElement('div');
   badge.id = 'lock-badge';
   badge.className = 'lock-badge';
-  badge.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="6" width="10" height="7" rx="1.5" fill="none" stroke="#7a5c1e" stroke-width="1.2"/><path d="M4 6V4.5a3 3 0 0 1 6 0V6" stroke="#7a5c1e" stroke-width="1.2" fill="none"/></svg><span>Sealed until 27th April</span>`;
+  badge.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="6" width="10" height="7" rx="1.5" fill="none" stroke="#b8962e" stroke-width="1.2"/><path d="M4 6V4.5a3 3 0 0 1 6 0V6" stroke="#b8962e" stroke-width="1.2" fill="none"/></svg><span>Sealed until 27th April</span>`;
   envelopeWrap.appendChild(badge);
 
   tick();
