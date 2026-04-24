@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday, Juhi ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–gold: #c9a84c;
+–gold-light: #f0d080;
+–gold-dim: #7a5c1e;
+–parchment: #f5ead0;
+–parchment-dark: #e0c98a;
+–ink: #1a0f00;
+–deep: #0d0906;
+–maroon: #6b1a2a;
+–maroon-light: #9b2a3a;
+–glow: rgba(201,168,76,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background-color: #080503;
+color: var(–parchment);
+font-family: ‘IM Fell English’, Georgia, serif;
+overflow-x: hidden;
+min-height: 100vh;
+}
+
+/* ── STARFIELD ── */
+#stars-canvas {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+z-index: 0;
+pointer-events: none;
+}
+
+/* ── FLOATING PARTICLES ── */
+.particle {
+position: fixed;
+border-radius: 50%;
+pointer-events: none;
+z-index: 1;
+animation: float-particle linear infinite;
+}
+@keyframes float-particle {
+0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+10%  { opacity: 1; }
+90%  { opacity: 0.6; }
+100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── WRAPPER ── */
+.page-wrapper {
+position: relative;
+z-index: 2;
+max-width: 780px;
+margin: 0 auto;
+padding: 60px 24px 100px;
+}
+
+/* ── OWL DELIVERY INTRO ── */
+.owl-scene {
+text-align: center;
+padding: 40px 0 20px;
+animation: fadein 1.4s ease both;
+}
+.owl-svg {
+width: 90px;
+animation: owl-fly 3s ease-out both;
+filter: drop-shadow(0 0 18px var(–gold));
+}
+@keyframes owl-fly {
+0%   { transform: translateX(-200px) translateY(40px) rotate(-10deg); opacity: 0; }
+60%  { transform: translateX(10px) translateY(-6px) rotate(2deg); opacity: 1; }
+80%  { transform: translateX(-4px) translateY(0px) rotate(-1deg); }
+100% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 1; }
+}
+
+.owl-label {
+font-family: ‘IM Fell English SC’, serif;
+font-size: 0.78rem;
+letter-spacing: 0.18em;
+color: var(–gold-dim);
+margin-top: 10px;
+animation: fadein 2s 1s ease both;
+}
+
+/* ── COUNTDOWN ── */
+.countdown-section {
+text-align: center;
+margin: 10px 0 40px;
+animation: fadein 1s 1s ease both;
+}
+.countdown-label {
+font-family: ‘IM Fell English SC’, serif;
+font-size: 0.75rem;
+letter-spacing: 0.22em;
+color: var(–gold-dim);
+margin-bottom: 24px;
+}
+.countdown-grid {
+display: flex;
+justify-content: center;
+gap: 16px;
+flex-wrap: wrap;
+margin-bottom: 28px;
+}
+.cd-block {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+}
+.cd-box {
+width: 72px;
+height: 72px;
+border: 1px solid var(–gold-dim);
+border-radius: 4px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: rgba(201,168,76,0.06);
+box-shadow: 0 0 18px rgba(201,168,76,0.08), inset 0 0 20px rgba(0,0,0,0.3);
+position: relative;
+overflow: hidden;
+}
+.cd-box::before {
+content: ‘’;
+position: absolute;
+top: 50%; left: 0; right: 0;
+height: 1px;
+background: rgba(201,168,76,0.15);
+}
+.cd-num {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: 1.7rem;
+color: var(–gold-light);
+line-height: 1;
+text-shadow: 0 0 16px rgba(201,168,76,0.5);
+transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.cd-num.flip {
+transform: translateY(-8px);
+opacity: 0;
+}
+.cd-unit {
+font-family: ‘IM Fell English SC’, serif;
+font-size: 0.58rem;
+letter-spacing: 0.2em;
+color: var(–gold-dim);
+}
+/* Locked envelope state */
+.envelope-locked .envelope {
+cursor: not-allowed;
+filter: drop-shadow(0 4px 20px rgba(100,80,30,0.2)) grayscale(0.5);
+opacity: 0.6;
+}
+.envelope-locked .envelope:hover {
+transform: none;
+filter: drop-shadow(0 4px 20px rgba(100,80,30,0.2)) grayscale(0.5);
+}
+.lock-badge {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-top: 14px;
+font-size: 0.78rem;
+font-style: italic;
+color: var(–gold-dim);
+letter-spacing: 0.06em;
+opacity: 0.7;
+}
+.lock-badge svg { flex-shrink: 0; }
+/* Unlocked pulse */
+.unlock-flash {
+animation: unlock-glow 1.2s ease both;
+}
+@keyframes unlock-glow {
+0%  { box-shadow: 0 0 0 rgba(201,168,76,0); }
+40% { box-shadow: 0 0 60px 20px rgba(201,168,76,0.35); }
+100%{ box-shadow: 0 0 0 rgba(201,168,76,0); }
+}
+/* Already-unlocked message */
+.its-time-msg {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: clamp(0.9rem, 3vw, 1.15rem);
+color: var(–gold-light);
+text-shadow: 0 0 20px rgba(201,168,76,0.6);
+margin-bottom: 6px;
+animation: fadein 1s ease both;
+}
+
+/* ── ENVELOPE ── */
+.envelope-wrap {
+display: flex;
+flex-direction: column;
+align-items: center;
+margin: 30px 0 50px;
+animation: fadein 1s 0.6s ease both;
+}
+.envelope {
+width: 220px;
+cursor: pointer;
+filter: drop-shadow(0 4px 32px rgba(201,168,76,0.35));
+transition: transform 0.3s ease, filter 0.3s ease;
+}
+.envelope:hover { transform: scale(1.04) rotate(-1deg); filter: drop-shadow(0 6px 40px rgba(201,168,76,0.55)); }
+.tap-hint {
+margin-top: 14px;
+font-size: 0.8rem;
+font-style: italic;
+color: var(–gold-dim);
+letter-spacing: 0.08em;
+animation: pulse-hint 2s 2s ease-in-out infinite;
+}
+@keyframes pulse-hint { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+/* ── LETTER ── */
+.letter-container {
+display: none;
+animation: unfurl 0.9s cubic-bezier(0.22,1,0.36,1) both;
+}
+.letter-container.open { display: block; }
+@keyframes unfurl {
+0%   { transform: scaleY(0.05) translateY(-40px); opacity: 0; transform-origin: top center; }
+100% { transform: scaleY(1) translateY(0); opacity: 1; transform-origin: top center; }
+}
+
+/* ── PARCHMENT ── */
+.parchment {
+background:
+radial-gradient(ellipse at 20% 10%, #f8edc8 0%, transparent 55%),
+radial-gradient(ellipse at 80% 90%, #e8d490 0%, transparent 50%),
+linear-gradient(160deg, #f5ead0 0%, #eedda0 40%, #e0c878 100%);
+border-radius: 4px;
+padding: 52px 52px 60px;
+position: relative;
+box-shadow:
+0 0 0 2px var(–gold-dim),
+0 0 0 6px rgba(201,168,76,0.12),
+0 8px 60px rgba(0,0,0,0.7),
+inset 0 0 80px rgba(139,100,20,0.12);
+color: var(–ink);
+}
+
+/* aged texture overlay */
+.parchment::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+border-radius: 4px;
+background-image:
+url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘300’ height=‘300’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.75’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3CfeColorMatrix type=‘saturate’ values=‘0’/%3E%3C/filter%3E%3Crect width=‘300’ height=‘300’ filter=‘url(%23n)’ opacity=‘0.06’/%3E%3C/svg%3E”);
+pointer-events: none;
+opacity: 0.55;
+}
+
+/* border ornament */
+.parchment::after {
+content: ‘’;
+position: absolute;
+inset: 14px;
+border: 1px solid rgba(139,100,20,0.28);
+border-radius: 2px;
+pointer-events: none;
+}
+
+/* ── SEAL ── */
+.seal {
+width: 62px;
+height: 62px;
+margin: 0 auto 28px;
+display: block;
+filter: drop-shadow(0 2px 8px rgba(107,26,42,0.4));
+animation: seal-spin 1.2s 0.3s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes seal-spin {
+0%   { transform: scale(0) rotate(-180deg); opacity: 0; }
+100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ── LETTER HEADING ── */
+.letter-school {
+font-family: ‘IM Fell English SC’, serif;
+font-size: 0.7rem;
+letter-spacing: 0.22em;
+text-align: center;
+color: var(–maroon);
+margin-bottom: 4px;
+}
+.letter-title {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: clamp(1.3rem, 4vw, 1.9rem);
+text-align: center;
+color: var(–maroon);
+line-height: 1.3;
+margin-bottom: 6px;
+}
+.letter-subtitle {
+font-family: ‘IM Fell English SC’, serif;
+font-size: 0.72rem;
+letter-spacing: 0.15em;
+text-align: center;
+color: #8b6412;
+margin-bottom: 34px;
+}
+
+.divider {
+width: 100%;
+height: 18px;
+margin: 10px 0 28px;
+opacity: 0.55;
+}
+
+/* ── LETTER BODY ── */
+.salutation {
+font-size: 1.15rem;
+font-style: italic;
+margin-bottom: 22px;
+color: #2a1505;
+}
+
+.letter-body p {
+font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+line-height: 1.85;
+color: #1e0f02;
+margin-bottom: 18px;
+text-align: justify;
+}
+
+.letter-body p.drop-cap::first-letter {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: 3.2em;
+float: left;
+line-height: 0.75;
+margin: 6px 8px 0 0;
+color: var(–maroon);
+text-shadow: 1px 1px 0 rgba(107,26,42,0.2);
+}
+
+.letter-body .highlight {
+font-style: italic;
+color: var(–maroon);
+font-weight: bold;
+}
+
+.letter-body .spell {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: 0.85em;
+color: var(–maroon-light);
+letter-spacing: 0.05em;
+}
+
+/* ── CLOSING ── */
+.closing {
+margin-top: 34px;
+text-align: right;
+}
+.closing p { font-style: italic; font-size: 0.98rem; color: #2a1505; line-height: 1.7; }
+.closing .signature {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: 1.1rem;
+color: var(–maroon);
+margin-top: 8px;
+}
+
+/* ── BOTTOM CREST / STARS ── */
+.bottom-ornament {
+text-align: center;
+margin-top: 32px;
+font-size: 1.3rem;
+color: var(–gold-dim);
+letter-spacing: 0.3em;
+opacity: 0.6;
+}
+
+/* ── BIRTHDAY BANNER (below letter) ── */
+.birthday-banner {
+text-align: center;
+margin-top: 60px;
+animation: fadein 1s 1.2s ease both;
+}
+.birthday-banner h2 {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: clamp(1.4rem, 5vw, 2.4rem);
+background: linear-gradient(135deg, #c9a84c, #f0d080, #c9a84c);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+text-shadow: none;
+line-height: 1.4;
+margin-bottom: 12px;
+}
+.birthday-banner p {
+font-style: italic;
+color: var(–gold-dim);
+font-size: 0.95rem;
+letter-spacing: 0.07em;
+}
+
+/* ── FLOATING CANDLES ── */
+.candles-row {
+display: flex;
+justify-content: center;
+gap: 28px;
+margin: 40px 0;
+flex-wrap: wrap;
+}
+.candle {
+display: flex;
+flex-direction: column;
+align-items: center;
+animation: candle-bob 3s ease-in-out infinite;
+}
+.candle:nth-child(2) { animation-delay: 0.5s; }
+.candle:nth-child(3) { animation-delay: 1s; }
+.candle:nth-child(4) { animation-delay: 1.5s; }
+.candle:nth-child(5) { animation-delay: 0.8s; }
+@keyframes candle-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+/* ── QUOTE BLOCK ── */
+.quote-block {
+border-left: 3px solid var(–gold-dim);
+margin: 50px 0 20px;
+padding: 20px 28px;
+background: rgba(201,168,76,0.05);
+border-radius: 0 4px 4px 0;
+animation: fadein 1s 1.6s ease both;
+}
+.quote-block blockquote {
+font-size: clamp(1rem, 3vw, 1.2rem);
+font-style: italic;
+color: var(–gold-light);
+line-height: 1.8;
+}
+.quote-block cite {
+display: block;
+margin-top: 12px;
+font-size: 0.8rem;
+color: var(–gold-dim);
+font-style: normal;
+letter-spacing: 0.1em;
+font-family: ‘IM Fell English SC’, serif;
+}
+
+/* ── FOOTER ── */
+.footer {
+text-align: center;
+padding: 40px 0 20px;
+font-family: ‘IM Fell English SC’, serif;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+color: rgba(201,168,76,0.25);
+animation: fadein 2s 2s ease both;
+}
+
+@keyframes fadein { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SPARKLE CLICK ── */
+.sparkle-click {
+position: fixed;
+pointer-events: none;
+z-index: 999;
+font-size: 18px;
+animation: sparkle-rise 0.9s ease both;
+}
+@keyframes sparkle-rise {
+0%  { opacity: 1; transform: translateY(0) scale(1); }
+100%{ opacity: 0; transform: translateY(-60px) scale(0.4); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 560px) {
+.parchment { padding: 36px 24px 44px; }
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<div class="page-wrapper">
+
+  <!-- OWL DELIVERY -->
+
+  <div class="owl-scene">
+    <svg class="owl-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- body -->
+      <ellipse cx="50" cy="62" rx="22" ry="28" fill="#3a2a0a" stroke="#c9a84c" stroke-width="1.2"/>
+      <!-- wings -->
+      <ellipse cx="28" cy="62" rx="14" ry="10" fill="#2a1a05" stroke="#c9a84c" stroke-width="1" transform="rotate(-18,28,62)"/>
+      <ellipse cx="72" cy="62" rx="14" ry="10" fill="#2a1a05" stroke="#c9a84c" stroke-width="1" transform="rotate(18,72,62)"/>
+      <!-- head -->
+      <circle cx="50" cy="38" r="16" fill="#3a2a0a" stroke="#c9a84c" stroke-width="1.2"/>
+      <!-- ear tufts -->
+      <polygon points="42,24 38,14 46,22" fill="#c9a84c" opacity="0.8"/>
+      <polygon points="58,24 62,14 54,22" fill="#c9a84c" opacity="0.8"/>
+      <!-- eyes -->
+      <circle cx="44" cy="38" r="5.5" fill="#f5c000"/>
+      <circle cx="56" cy="38" r="5.5" fill="#f5c000"/>
+      <circle cx="44" cy="38" r="3" fill="#1a0a00"/>
+      <circle cx="56" cy="38" r="3" fill="#1a0a00"/>
+      <circle cx="45.5" cy="36.5" r="1" fill="white" opacity="0.9"/>
+      <circle cx="57.5" cy="36.5" r="1" fill="white" opacity="0.9"/>
+      <!-- beak -->
+      <polygon points="50,42 46,47 54,47" fill="#c9a84c"/>
+      <!-- letter in talons -->
+      <rect x="38" y="84" width="24" height="14" rx="1" fill="#f5ead0" stroke="#8b6412" stroke-width="1"/>
+      <line x1="42" y1="88" x2="58" y2="88" stroke="#8b6412" stroke-width="0.8" opacity="0.5"/>
+      <line x1="42" y1="91" x2="58" y2="91" stroke="#8b6412" stroke-width="0.8" opacity="0.5"/>
+    </svg>
+    <p class="owl-label">— A letter has arrived by owl post —</p>
+  </div>
+
+  <!-- COUNTDOWN -->
+
+  <div class="countdown-section" id="countdown-section">
+    <p class="countdown-label" id="countdown-label">— The letter unseals itself in —</p>
+    <div class="countdown-grid" id="countdown-grid">
+      <div class="cd-block">
+        <div class="cd-box"><span class="cd-num" id="cd-days">00</span></div>
+        <span class="cd-unit">Days</span>
+      </div>
+      <div class="cd-block">
+        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span></div>
+        <span class="cd-unit">Hours</span>
+      </div>
+      <div class="cd-block">
+        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span></div>
+        <span class="cd-unit">Minutes</span>
+      </div>
+      <div class="cd-block">
+        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span></div>
+        <span class="cd-unit">Seconds</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENVELOPE (shown first) -->
+
+  <div class="envelope-wrap" id="envelope-wrap">
+    <svg class="envelope" id="envelope-svg" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" onclick="openLetter()">
+      <defs>
+        <linearGradient id="env-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5ead0"/>
+          <stop offset="100%" stop-color="#dfc878"/>
+        </linearGradient>
+      </defs>
+      <!-- envelope body -->
+      <rect x="2" y="2" width="216" height="146" rx="4" fill="url(#env-bg)" stroke="#8b6412" stroke-width="1.5"/>
+      <!-- envelope flap (back) -->
+      <path d="M2 2 L110 80 L218 2 Z" fill="#e8d490" stroke="#8b6412" stroke-width="1.2"/>
+      <!-- left fold -->
+      <path d="M2 2 L2 148 L90 75 Z" fill="#dfc878" opacity="0.5"/>
+      <!-- right fold -->
+      <path d="M218 2 L218 148 L130 75 Z" fill="#dfc878" opacity="0.5"/>
+      <!-- bottom fold -->
+      <path d="M2 148 L110 72 L218 148 Z" fill="#e8d490"/>
+      <!-- wax seal -->
+      <circle cx="110" cy="90" r="18" fill="#6b1a2a" stroke="#c9a84c" stroke-width="1.5"/>
+      <text x="110" y="95" text-anchor="middle" font-family="serif" font-size="14" fill="#c9a84c">⚡</text>
+      <!-- address lines -->
+      <text x="110" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#5a3c10" letter-spacing="0.5">Miss Juhi Jha</text>
+      <text x="110" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" fill="#8b6412" letter-spacing="0.3">Wherever Her Heart May Be</text>
+    </svg>
+    <p class="tap-hint">✦ Tap the envelope to open ✦</p>
+  </div>
+
+  <!-- LETTER -->
+
+  <div class="letter-container" id="letter-container">
+    <div class="parchment">
+
+```
+  <!-- Seal -->
+  <svg class="seal" viewBox="0 0 62 62" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="31" cy="31" r="29" fill="#6b1a2a" stroke="#c9a84c" stroke-width="1.5"/>
+    <circle cx="31" cy="31" r="24" fill="none" stroke="#c9a84c" stroke-width="0.8" stroke-dasharray="3 2"/>
+    <text x="31" y="37" text-anchor="middle" font-family="serif" font-size="22" fill="#c9a84c">⚡</text>
+  </svg>
+
+  <p class="letter-school">Hogwarts School of Witchcraft & Wizardry</p>
+  <h1 class="letter-title">Happy Birthday,<br/>Juhi Jha</h1>
+  <p class="letter-subtitle">27th April · The Magical Edition</p>
+
+  <!-- ornamental divider -->
+  <svg class="divider" viewBox="0 0 400 18" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="9" x2="155" y2="9" stroke="#8b6412" stroke-width="0.8" opacity="0.6"/>
+    <text x="200" y="14" text-anchor="middle" font-size="16" fill="#8b6412" opacity="0.7">✦ ✦ ✦</text>
+    <line x1="245" y1="9" x2="400" y2="9" stroke="#8b6412" stroke-width="0.8" opacity="0.6"/>
+  </svg>
+
+  <div class="letter-body">
+    <p class="salutation">Dear Juhi,</p>
+
+    <p class="drop-cap">
+      We are pleased to inform you that on this <span class="highlight">27th day of April</span>, the stars above Hogwarts burn just a little brighter — for it is the day the universe decided to send someone rather extraordinary into this world. The enchanted ceiling of the Great Hall has been showing your constellation all morning, and even the portraits in the corridors have been whispering your name.
+    </p>
+
+    <p>
+      You are the kind of person who walks into a room and makes it feel warmer — not with magic, but with something rarer: <span class="highlight">genuine, radiant kindness.</span> Your love for history tells us you understand that the past shapes people; your love for stories tells us you believe in something beyond the ordinary. And honestly? Both of those things make you a little bit like Hermione Granger — brilliant, curious, and unwilling to be anything less than yourself.
+    </p>
+
+    <p>
+      On this enchanted evening, the house elves have prepared a grand feast in your honour. The enchanted candles float a little lower so the light catches your smile. Even Peeves has promised to behave — <span class="highlight">just for tonight.</span> The Marauder's Map shows you right where you belong: at the centre of celebration, surrounded by people who love you.
+    </p>
+
+    <p>
+      May this year bring you every chapter you have been waiting to read — adventures that take your breath away, quiet afternoons with books and tea, laughter that arrives unexpectedly and stays too long, and <span class="highlight">friendship that feels like home.</span> May you always know how deeply you are valued, not just today, but every single ordinary day in between.
+    </p>
+
+    <p>
+      The magic of birthdays is not in the cake or the candles — it is in the reminder that you exist, and that the world is genuinely better for it. <span class="spell">Felicis Maxima</span> — may your luck and joy be boundless this year and all the years that follow.
+    </p>
+
+    <p>
+      Here is to you, Juhi. Every page of your story from here matters. 🌟
+    </p>
+  </div>
+
+  <div class="closing">
+    <p>With warmth, stardust, and great affection,</p>
+    <p class="signature">— Ekansh ✦</p>
+    <p style="font-size:0.78rem; color:#8b6412; margin-top:6px; font-style:italic;">
+      (and a very proud owl named Hedwig II)
+    </p>
+  </div>
+
+  <div class="bottom-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+</div>
+```
+
+  </div>
+
+  <!-- BIRTHDAY BANNER -->
+
+  <div class="birthday-banner" id="birthday-banner" style="display:none;">
+    <h2>✨ Happiest of Birthdays ✨</h2>
+    <p>27th April · A day worth celebrating forever</p>
+  </div>
+
+  <!-- FLOATING CANDLES -->
+
+  <div class="candles-row" id="candles-row" style="display:none;">
+    <div class="candle">
+      <svg width="28" height="70" viewBox="0 0 28 70" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="14" cy="10" rx="6" ry="9" fill="#f5c000" opacity="0.8">
+          <animate attributeName="ry" values="9;11;8;10;9" dur="0.6s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="14" cy="13" rx="3" ry="5" fill="#fff" opacity="0.6">
+          <animate attributeName="ry" values="5;6;4;5" dur="0.6s" repeatCount="indefinite"/>
+        </ellipse>
+        <rect x="9" y="18" width="10" height="46" rx="5" fill="#c9a84c"/>
+        <rect x="11" y="22" width="2" height="38" rx="1" fill="rgba(255,255,255,0.15)"/>
+      </svg>
+    </div>
+    <div class="candle">
+      <svg width="28" height="80" viewBox="0 0 28 80" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="14" cy="10" rx="6" ry="9" fill="#ff9020" opacity="0.85">
+          <animate attributeName="ry" values="9;12;7;11;9" dur="0.7s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="14" cy="13" rx="3" ry="5" fill="#fff" opacity="0.6">
+          <animate attributeName="ry" values="5;7;4;6;5" dur="0.7s" repeatCount="indefinite"/>
+        </ellipse>
+        <rect x="9" y="18" width="10" height="56" rx="5" fill="#9b2a3a"/>
+        <rect x="11" y="22" width="2" height="48" rx="1" fill="rgba(255,255,255,0.12)"/>
+      </svg>
+    </div>
+    <div class="candle">
+      <svg width="28" height="90" viewBox="0 0 28 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="14" cy="10" rx="6" ry="10" fill="#f5c000" opacity="0.9">
+          <animate attributeName="ry" values="10;13;8;12;10" dur="0.5s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="14" cy="13" rx="3" ry="5" fill="#fff" opacity="0.6">
+          <animate attributeName="ry" values="5;7;4;6;5" dur="0.5s" repeatCount="indefinite"/>
+        </ellipse>
+        <rect x="9" y="18" width="10" height="66" rx="5" fill="#3a2a0a"/>
+        <rect x="11" y="22" width="2" height="58" rx="1" fill="rgba(255,255,255,0.15)"/>
+      </svg>
+    </div>
+    <div class="candle">
+      <svg width="28" height="75" viewBox="0 0 28 75" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="14" cy="10" rx="6" ry="9" fill="#ff6030" opacity="0.8">
+          <animate attributeName="ry" values="9;11;7;10;9" dur="0.65s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="14" cy="13" rx="3" ry="5" fill="#fff" opacity="0.6">
+          <animate attributeName="ry" values="5;6;4;5" dur="0.65s" repeatCount="indefinite"/>
+        </ellipse>
+        <rect x="9" y="18" width="10" height="51" rx="5" fill="#c9a84c"/>
+        <rect x="11" y="22" width="2" height="43" rx="1" fill="rgba(255,255,255,0.15)"/>
+      </svg>
+    </div>
+    <div class="candle">
+      <svg width="28" height="65" viewBox="0 0 28 65" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="14" cy="10" rx="6" ry="9" fill="#f5c000" opacity="0.85">
+          <animate attributeName="ry" values="9;12;7;11;9" dur="0.55s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="14" cy="13" rx="3" ry="5" fill="#fff" opacity="0.6">
+          <animate attributeName="ry" values="5;7;4;6;5" dur="0.55s" repeatCount="indefinite"/>
+        </ellipse>
+        <rect x="9" y="18" width="10" height="41" rx="5" fill="#6b1a2a"/>
+        <rect x="11" y="22" width="2" height="33" rx="1" fill="rgba(255,255,255,0.12)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+
+  <div class="quote-block" id="quote-block" style="display:none;">
+    <blockquote>
+      "Happiness can be found even in the darkest of times, if one only remembers to turn on the light."
+    </blockquote>
+    <cite>— Albus Dumbledore, Hogwarts School of Witchcraft & Wizardry</cite>
+  </div>
+
+  <div class="footer">
+    ✦ &nbsp; Crafted with magic & friendship &nbsp; ✦ &nbsp; For Juhi, on her day &nbsp; ✦
+  </div>
+
+</div>
+
+<script>
+/* ── STARFIELD ── */
+(function(){
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  function initStars(){
+    stars = [];
+    for(let i=0;i<220;i++){
+      stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.4+0.2,
+        a: Math.random(),
+        speed: Math.random()*0.6+0.2,
+        phase: Math.random()*Math.PI*2
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const t = Date.now()/1000;
+    stars.forEach(s=>{
+      const alpha = 0.3 + 0.7*Math.abs(Math.sin(t*s.speed+s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(240,210,120,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize();
+  initStars();
+  draw();
+  window.addEventListener('resize',()=>{ resize(); initStars(); });
+})();
+
+/* ── FLOATING PARTICLES ── */
+(function(){
+  const symbols = ['✦','✧','⚡','★','✨','·','•'];
+  function spawnParticle(){
+    const el = document.createElement('div');
+    el.className = 'particle';
+    const size = Math.random()*10+6;
+    el.style.cssText = `
+      left:${Math.random()*100}vw;
+      width:${size}px; height:${size}px;
+      background:transparent;
+      color:rgba(201,168,76,${Math.random()*0.5+0.2});
+      font-size:${size}px;
+      border-radius:0;
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*5}s;
+    `;
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 20000);
+  }
+  for(let i=0;i<12;i++) setTimeout(spawnParticle, i*800);
+  setInterval(spawnParticle, 2200);
+})();
+
+/* ── CLICK SPARKLES ── */
+document.addEventListener('click', function(e){
+  if(e.target.closest('#envelope-svg')) return;
+  const symbols = ['✨','⚡','✦','★','✧'];
+  const el = document.createElement('div');
+  el.className = 'sparkle-click';
+  el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left = (e.clientX - 12)+'px';
+  el.style.top  = (e.clientY - 12)+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 1000);
+});
+
+/* ── COUNTDOWN ── */
+(function(){
+  // Target: 27 April, midnight (start of her birthday)
+  const target = new Date('2026-04-27T00:00:00');
+  let unlocked = false;
+
+  const elDays  = document.getElementById('cd-days');
+  const elHours = document.getElementById('cd-hours');
+  const elMins  = document.getElementById('cd-mins');
+  const elSecs  = document.getElementById('cd-secs');
+  const envelopeWrap = document.getElementById('envelope-wrap');
+  const label   = document.getElementById('countdown-label');
+  const grid    = document.getElementById('countdown-grid');
+
+  function pad(n){ return String(Math.max(0,n)).padStart(2,'0'); }
+
+  function flipNum(el, newVal){
+    const cur = el.textContent;
+    if(cur === newVal) return;
+    el.classList.add('flip');
+    setTimeout(()=>{
+      el.textContent = newVal;
+      el.classList.remove('flip');
+    }, 250);
+  }
+
+  function unlock(){
+    if(unlocked) return;
+    unlocked = true;
+
+    // Hide countdown grid, update label
+    grid.style.display = 'none';
+    label.innerHTML = '';
+
+    // Show "it's time" message
+    const msg = document.createElement('p');
+    msg.className = 'its-time-msg';
+    msg.textContent = '✨ The seal has broken. The letter awaits. ✨';
+    document.getElementById('countdown-section').appendChild(msg);
+
+    // Unlock envelope
+    envelopeWrap.classList.remove('envelope-locked');
+    const badge = document.getElementById('lock-badge');
+    if(badge) badge.remove();
+    const hint = envelopeWrap.querySelector('.tap-hint');
+    if(hint){ hint.style.display = 'block'; hint.style.animation = 'pulse-hint 2s ease-in-out infinite'; }
+
+    // Flash
+    envelopeWrap.classList.add('unlock-flash');
+    setTimeout(()=>envelopeWrap.classList.remove('unlock-flash'), 1400);
+
+    // Burst of sparkles
+    for(let i=0;i<24;i++){
+      setTimeout(()=>{
+        const el = document.createElement('div');
+        el.className = 'sparkle-click';
+        el.textContent = ['✨','⚡','✦','★','✧','🌟'][Math.floor(Math.random()*6)];
+        el.style.left = (Math.random()*window.innerWidth)+'px';
+        el.style.top  = (Math.random()*window.innerHeight*0.7)+'px';
+        el.style.fontSize = (Math.random()*18+12)+'px';
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),1200);
+      }, i*60);
+    }
+  }
+
+  function tick(){
+    const now  = new Date();
+    const diff = target - now;
+
+    if(diff <= 0){
+      // Already her birthday!
+      flipNum(elDays,'00'); flipNum(elHours,'00');
+      flipNum(elMins,'00'); flipNum(elSecs,'00');
+      unlock();
+      return;
+    }
+
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000)  / 60000);
+    const secs  = Math.floor((diff % 60000)    / 1000);
+
+    flipNum(elDays,  pad(days));
+    flipNum(elHours, pad(hours));
+    flipNum(elMins,  pad(mins));
+    flipNum(elSecs,  pad(secs));
+  }
+
+  // Initial state: lock the envelope
+  envelopeWrap.classList.add('envelope-locked');
+  const hint = envelopeWrap.querySelector('.tap-hint');
+  if(hint) hint.style.display = 'none';
+
+  // Add lock badge below envelope
+  const badge = document.createElement('div');
+  badge.id = 'lock-badge';
+  badge.className = 'lock-badge';
+  badge.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="6" width="10" height="7" rx="1.5" fill="none" stroke="#7a5c1e" stroke-width="1.2"/><path d="M4 6V4.5a3 3 0 0 1 6 0V6" stroke="#7a5c1e" stroke-width="1.2" fill="none"/></svg><span>Sealed until 27th April</span>`;
+  envelopeWrap.appendChild(badge);
+
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ── OPEN LETTER ── */
+function openLetter(){
+  // Block if still locked
+  if(document.getElementById('envelope-wrap').classList.contains('envelope-locked')) return;
+
+  document.getElementById('envelope-wrap').style.display = 'none';
+  document.getElementById('countdown-section').style.display = 'none';
+  const lc = document.getElementById('letter-container');
+  lc.classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('birthday-banner').style.display = 'block';
+    document.getElementById('candles-row').style.display = 'flex';
+    document.getElementById('quote-block').style.display = 'block';
+    setTimeout(()=>{
+      document.getElementById('birthday-banner').scrollIntoView({behavior:'smooth',block:'center'});
+    }, 400);
+  }, 900);
+
+  // burst of sparkles
+  for(let i=0;i<18;i++){
+    setTimeout(()=>{
+      const el = document.createElement('div');
+      el.className = 'sparkle-click';
+      el.textContent = ['✨','⚡','✦','★','✧','🌟'][Math.floor(Math.random()*6)];
+      el.style.left = (Math.random()*window.innerWidth)+'px';
+      el.style.top  = (Math.random()*window.innerHeight*0.6)+'px';
+      el.style.fontSize = (Math.random()*16+14)+'px';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),1200);
+    }, i*80);
+  }
+}
+</script>
+
+</body>
+</html>
